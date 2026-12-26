@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Optimizer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="titlebar" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <span class="brand-mark" aria-hidden="true">⚡</span>
+          <span class="brand-name">Optimizer</span>
+          <span class="brand-sub">Windows tweaks, reversible</span>
+        </div>
+        <div class="window-controls">
+          <button id="btn-min" title="Minimize" aria-label="Minimize">─</button>
+          <button id="btn-max" title="Maximize" aria-label="Maximize">▢</button>
+          <button id="btn-close" class="close" title="Close" aria-label="Close">✕</button>
+        </div>
+      </header>
+
+      <div id="layout">
+        <nav id="sidebar" aria-label="Tweak categories"></nav>
+        <main id="content">
+          <h1 id="category-title">Performance</h1>
+          <p id="category-blurb"></p>
+          <section id="cards"></section>
+        </main>
+      </div>
+
+      <footer id="console-wrap">
+        <div class="console-head">
+          <span>Output</span>
+          <button id="console-clear" title="Clear output">Clear</button>
+        </div>
+        <pre id="console" aria-live="polite"></pre>
+      </footer>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
