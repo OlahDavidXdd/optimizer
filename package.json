@@ -11,5 +11,5 @@
     "icon": "python scripts/make-icon.py && tauri icon app-icon.png",
     "tauri": "tauri"
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

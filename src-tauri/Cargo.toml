@@ -1,6 +1,6 @@
 [package]
 name = "optimizer"
-version = "0.2.0"
+version = "0.3.0"
 description = "Windows tweaks and optimizer — Tauri rewrite of the Electron original"
 authors = ["OlahDavidXdd"]
 edition = "2021"

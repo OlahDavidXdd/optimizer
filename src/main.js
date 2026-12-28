@@ -363,6 +363,21 @@ const cardsEl = document.getElementById("cards");
 const titleEl = document.getElementById("category-title");
 const blurbEl = document.getElementById("category-blurb");
 const consoleEl = document.getElementById("console");
+const indexEl = document.getElementById("category-index");
+const countEl = document.getElementById("tweak-count");
+const reversibleEl = document.getElementById("reversible-count");
+const adminEl = document.getElementById("admin-count");
+
+// Lightweight vector icons: decorative, no dependencies or external assets.
+const categoryIcons = {
+  performance: '<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
+  privacy: '<path d="M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7l9-4Z"/><path d="m8 12 3 3 5-5"/>',
+  gaming: '<path d="M7 7h10c3 0 5 5 5 9 0 2-2 3-4 2l-3-3H9l-3 3c-2 1-4 0-4-2 0-4 2-9 5-9Z"/><path d="M6 11h4m-2-2v4m8-2h.01m3 2h.01"/>',
+  debloat: '<path d="M12 3 4 11l9 9 8-8L12 3Z"/><path d="m8 15 3-3m2 5 2-2M3 19l2 2m12-18v4m-2-2h4"/>',
+  network: '<path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/>'
+};
+const twoDigits = num => String(num).padStart(2, "0");
+document.getElementById("category-total").textContent = twoDigits(CATEGORIES.length);
 
 function log(text, cls = "") {
   const line = document.createElement("div");
@@ -391,12 +406,25 @@ async function runTweak(tweak, action, button) {
 }
 
 function renderCategory(cat) {
-  titleEl.textContent = `${cat.icon}  ${cat.title}`;
-  blurbEl.textContent = cat.blurb;
+  titleEl.textContent = cat.title;
+  blurbEl.textContent = cat.id === "debloat"
+    ? "Hide unwanted Windows extras and clean temporary files. Some cleanup actions cannot be undone."
+    : cat.blurb;
+  indexEl.textContent = `CATEGORY ${twoDigits(CATEGORIES.indexOf(cat) + 1)} / ${twoDigits(CATEGORIES.length)}`;
+  countEl.textContent = twoDigits(cat.tweaks.length);
+  reversibleEl.textContent = cat.tweaks.filter(tweak => tweak.revert).length;
+  adminEl.textContent = cat.tweaks.filter(tweak => tweak.admin).length;
   cardsEl.innerHTML = "";
-  for (const tweak of cat.tweaks) {
+  for (const [index, tweak] of cat.tweaks.entries()) {
     const card = document.createElement("article");
     card.className = "card";
+
+    const meta = document.createElement("div");
+    meta.className = "card-meta";
+    const ordinal = document.createElement("span");
+    ordinal.className = "card-index";
+    ordinal.textContent = twoDigits(index + 1);
+    meta.appendChild(ordinal);
 
     const h = document.createElement("h3");
     h.textContent = tweak.title;
@@ -404,7 +432,12 @@ function renderCategory(cat) {
       const badge = document.createElement("span");
       badge.className = "badge";
       badge.textContent = "Admin";
-      h.appendChild(badge);
+      meta.appendChild(badge);
+    } else {
+      const badge = document.createElement("span");
+      badge.className = "card-status";
+      badge.textContent = tweak.revert ? "Reversible" : "One-time action";
+      meta.appendChild(badge);
     }
 
     const p = document.createElement("p");
@@ -419,7 +452,8 @@ function renderCategory(cat) {
     applyBtn.addEventListener("click", () => runTweak(tweak, "apply", applyBtn));
 
     const revertBtn = document.createElement("button");
-    revertBtn.textContent = "Revert";
+    revertBtn.className = "revert";
+    revertBtn.textContent = tweak.revert ? "Revert" : "No revert";
     if (tweak.revert) {
       revertBtn.addEventListener("click", () => runTweak(tweak, "revert", revertBtn));
     } else {
@@ -428,25 +462,29 @@ function renderCategory(cat) {
     }
 
     actions.append(applyBtn, revertBtn);
-    card.append(h, p, actions);
+    card.append(meta, h, p, actions);
     cardsEl.appendChild(card);
   }
 
+  document.getElementById("content").scrollTop = 0;
   for (const btn of sidebar.children) {
-    btn.classList.toggle("active", btn.dataset.id === cat.id);
+    const active = btn.dataset.id === cat.id;
+    btn.classList.toggle("active", active);
+    if (active) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   }
 }
 
 for (const cat of CATEGORIES) {
   const btn = document.createElement("button");
   btn.dataset.id = cat.id;
-  btn.innerHTML = `<span>${cat.icon}</span><span>${cat.title}</span><span class="count">${cat.tweaks.length}</span>`;
+  btn.innerHTML = `<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${categoryIcons[cat.id]}</svg></span><span class="nav-title">${cat.title}</span><span class="count">${twoDigits(cat.tweaks.length)}</span>`;
   btn.addEventListener("click", () => renderCategory(cat));
   sidebar.appendChild(btn);
 }
 
 renderCategory(CATEGORIES[0]);
-log("Ready. Pick a tweak and hit Apply — every tweak can be reverted.", "dim");
+log("Ready. Choose a tweak and Apply. Use Revert where available; admin tweaks may require elevation.", "dim");
 
 document.getElementById("console-clear").addEventListener("click", () => {
   consoleEl.innerHTML = "";

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <title>Optimizer</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -10,32 +11,60 @@
     <div id="app">
       <header id="titlebar" data-tauri-drag-region>
         <div class="brand" data-tauri-drag-region>
-          <span class="brand-mark" aria-hidden="true">⚡</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg>
+          </span>
           <span class="brand-name">Optimizer</span>
-          <span class="brand-sub">Windows tweaks, reversible</span>
+          <span class="brand-sub">WINDOWS CONTROL CENTER</span>
         </div>
-        <div class="window-controls">
-          <button id="btn-min" title="Minimize" aria-label="Minimize">─</button>
-          <button id="btn-max" title="Maximize" aria-label="Maximize">▢</button>
-          <button id="btn-close" class="close" title="Close" aria-label="Close">✕</button>
+        <div class="window-controls" aria-label="Window controls">
+          <button id="btn-min" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/></svg></button>
+          <button id="btn-max" title="Maximize" aria-label="Maximize"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx=".5"/></svg></button>
+          <button id="btn-close" class="close" title="Close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
         </div>
       </header>
 
       <div id="layout">
-        <nav id="sidebar" aria-label="Tweak categories"></nav>
+        <aside id="rail">
+          <div class="rail-label">CATEGORIES <span aria-hidden="true" id="category-total"></span></div>
+          <nav id="sidebar" aria-label="Tweak categories"></nav>
+          <div class="rail-note">
+            <span class="rail-note-dot" aria-hidden="true"></span>
+            <div><strong>On your terms</strong><p>Choose what to change. Revert supported tweaks when needed.</p></div>
+          </div>
+          <div class="rail-footer">WINDOWS • LOCAL TWEAKS</div>
+        </aside>
         <main id="content">
-          <h1 id="category-title">Performance</h1>
-          <p id="category-blurb"></p>
-          <section id="cards"></section>
+          <section class="hero" aria-labelledby="category-title">
+            <div class="hero-copy">
+              <p class="eyebrow"><span id="category-index"></span><span class="eyebrow-rule" aria-hidden="true"></span> OPTIMIZER</p>
+              <h1 id="category-title">Performance</h1>
+              <p id="category-blurb"></p>
+              <div class="hero-facts">
+                <span><span class="fact-dot" aria-hidden="true"></span><strong id="reversible-count">0</strong> reversible</span>
+                <span><span class="fact-dot admin-dot" aria-hidden="true"></span><strong id="admin-count">0</strong> require admin</span>
+              </div>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-value" id="tweak-count">00</span>
+              <span class="metric-label">AVAILABLE TWEAKS</span>
+              <span class="metric-note">in this category</span>
+            </div>
+          </section>
+          <div class="section-head">
+            <h2>Controls</h2>
+            <span>Apply individually · review output below</span>
+          </div>
+          <section id="cards" aria-label="Available tweaks"></section>
         </main>
       </div>
 
       <footer id="console-wrap">
         <div class="console-head">
-          <span>Output</span>
-          <button id="console-clear" title="Clear output">Clear</button>
+          <div class="console-heading"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 4 4 4-4 4m6 0h4"/></svg><span>Activity output</span><span class="console-badge">LOCAL</span></div>
+          <button id="console-clear" title="Clear output">Clear log</button>
         </div>
-        <pre id="console" aria-live="polite"></pre>
+        <div id="console" role="log" aria-live="polite" aria-label="PowerShell activity output"></div>
       </footer>
     </div>
     <script src="main.js"></script>
