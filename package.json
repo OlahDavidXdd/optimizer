@@ -1,0 +1,15 @@
+{
+  "description": "Windows tweaks and optimizer \u2014 Tauri rewrite of the Electron original",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "name": "optimizer",
+  "private": true,
+  "scripts": {
+    "build": "tauri build",
+    "dev": "tauri dev",
+    "icon": "python scripts/make-icon.py && tauri icon app-icon.png",
+    "tauri": "tauri"
+  },
+  "version": "0.3.0"
+}
